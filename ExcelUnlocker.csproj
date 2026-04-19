@@ -27,6 +27,8 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Security" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
@@ -34,6 +36,8 @@
     <Compile Include="Unlocker.cs" />
     <Compile Include="Lang.cs" />
     <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="LicenseManager.cs" />
+    <Compile Include="LicenseForm.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="resource\Excel.ico" />
@@ -45,6 +49,7 @@
     <EmbeddedResource Include="resource\icon_ok.png" />
     <EmbeddedResource Include="resource\icon_error.png" />
     <EmbeddedResource Include="resource\icon_microsoft.png" />
+    <EmbeddedResource Include="resource\icon_license.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

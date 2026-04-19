@@ -11,23 +11,22 @@ A lightweight Windows desktop application to remove sheet, workbook, and VBA pro
 
 ## Screenshots
 
-> Coming soon
+![Excel Unlocker](https://imgur.com/a/TsFgYq8.png)
 
 ---
 
 ## Features
 
-- Remove **sheet protection** from all worksheets at once
-- Remove **workbook protection**
-- Unlock **VBA project** password *(macro-enabled files only)*
-- Process **multiple files** at the same time
-- **Drag & Drop** files directly into the window
-- Option to **overwrite** the original file or save as `unlocked_filename.xlsx`
-- Real-time **progress bar** per file
-- **English / Spanish** interface — easily extensible to more languages
-- Delete files from the list with the **Delete key**
-- No installation needed — **single portable `.exe`**
-- All icons embedded inside the executable
+| Feature | Free | Pro |
+|---|---|---|
+| Remove sheet protection | ✅ | ✅ |
+| Remove workbook protection | ✅ | ✅ |
+| Unlock VBA project password | ✅ | ✅ |
+| Drag & Drop files | ✅ | ✅ |
+| English / Spanish interface | ✅ | ✅ |
+| Single portable `.exe` | ✅ | ✅ |
+| **Process multiple files at once** | ❌ | ✅ |
+| **Direct developer support** | ❌ | ✅ |
 
 ---
 
@@ -90,7 +89,8 @@ cd ExcelSheetUnlocker
 build.bat
 ```
 
-The compiled executable will be at `bin\Release\ExcelUnlocker.exe`.
+The compiled executable will be at `bin\Release\ExcelUnlocker.exe`.  
+The obfuscated executable (for distribution) will be at `bin\Obfuscated\ExcelUnlocker.exe`.
 
 ---
 
@@ -100,11 +100,14 @@ The compiled executable will be at `bin\Release\ExcelUnlocker.exe`.
 ExcelUnlocker/
 ├── MainForm.cs          # UI — WinForms toolbar + ListView
 ├── Unlocker.cs          # Core unlock logic
+├── LicenseManager.cs    # License activation and validation
+├── LicenseForm.cs       # License dialog UI
 ├── Lang.cs              # EN/ES localization
 ├── Program.cs           # Entry point
 ├── AssemblyInfo.cs      # Version and developer metadata
 ├── ExcelUnlocker.csproj # MSBuild project file
-├── build.bat            # Build script
+├── build.bat            # Build + obfuscation script
+├── obfuscate.crproj     # ConfuserEx configuration
 └── resource/            # Embedded icons (PNG + ICO)
 ```
 

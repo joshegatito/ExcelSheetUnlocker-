@@ -20,6 +20,7 @@ namespace ExcelUnlocker
         private ToolStripButton          tsbUnlock;
         private ToolStripButton          tsbClear;
         private ToolStripButton          tsbEncrypted;
+        private ToolStripButton          tsbLicense;
         private ImageList                imgList;
 
         private ListView  listView;
@@ -36,6 +37,7 @@ namespace ExcelUnlocker
         const int IMG_OK        = 5;
         const int IMG_ERR       = 6;
         const int IMG_MICROSOFT = 7;
+        const int IMG_LICENSE   = 8;
 
         // ── Estado ────────────────────────────────────────────────────────────
         private bool   _running;
@@ -45,10 +47,26 @@ namespace ExcelUnlocker
         internal MainForm()
         {
             BuildUI();
+            LicenseManager.Load();
+            LicenseManager.VerifyOnline();
             ApplyLanguage();
             AllowDrop = true;
             DragEnter += OnDragEnter;
             DragDrop  += OnDragDrop;
+        }
+
+        internal static Image GetImageFromList(int index)
+        {
+            // Usado por LicenseForm para obtener imagen del ImageList
+            var tmp = new ImageList { ImageSize = new Size(16, 16), ColorDepth = ColorDepth.Depth32Bit };
+            tmp.Images.Add(LoadPng("icon_open"));
+            tmp.Images.Add(LoadPng("icon_unlock"));
+            tmp.Images.Add(LoadPng("icon_clear"));
+            tmp.Images.Add(LoadPng("icon_lang"));
+            tmp.Images.Add(LoadPng("icon_file"));
+            tmp.Images.Add(LoadPng("icon_ok"));
+            tmp.Images.Add(LoadPng("icon_error"));
+            return index < tmp.Images.Count ? tmp.Images[index] : null;
         }
 
         // ── Build UI ──────────────────────────────────────────────────────────
@@ -74,6 +92,7 @@ namespace ExcelUnlocker
             imgList.Images.Add(LoadPng("icon_ok"));        // 5 OK
             imgList.Images.Add(LoadPng("icon_error"));     // 6 Error
             imgList.Images.Add(LoadPng("icon_microsoft")); // 7 Encrypted?
+            imgList.Images.Add(LoadPng("icon_license"));   // 8 License
 
             // ── Toolbar ───────────────────────────────────────────────────────
             toolStrip = new ToolStrip
@@ -108,6 +127,19 @@ namespace ExcelUnlocker
             };
             tsbClear.Click += (s, e) => ClearList();
 
+            tsbLicense = new ToolStripButton
+            {
+                ImageIndex        = IMG_LICENSE,
+                DisplayStyle      = ToolStripItemDisplayStyle.ImageAndText,
+                TextImageRelation = TextImageRelation.ImageBeforeText
+            };
+            tsbLicense.Click += (s, e) =>
+            {
+                using var form = new LicenseForm();
+                form.ShowDialog(this);
+                ApplyLanguage();
+            };
+
             tsbEncrypted = new ToolStripButton
             {
                 ImageIndex        = IMG_MICROSOFT,
@@ -139,7 +171,9 @@ namespace ExcelUnlocker
                 new ToolStripSeparator(),
                 tsbLang,
                 new ToolStripSeparator(),
-                tsbEncrypted
+                tsbEncrypted,
+                new ToolStripSeparator(),
+                tsbLicense
             });
 
             // ── ListView ──────────────────────────────────────────────────────
@@ -216,6 +250,10 @@ namespace ExcelUnlocker
             tsbLang.ToolTipText       = Lang.TbLang;
             tsbEncrypted.Text         = Lang.TbEncrypted;
             tsbEncrypted.ToolTipText  = Lang.TbEncrypted;
+            tsbLicense.Text           = Lang.TbLicense;
+            tsbLicense.ToolTipText    = Lang.TbLicense;
+            tsbLicense.ImageIndex     = LicenseManager.IsPro ? IMG_OK : IMG_LICENSE;
+            tsbLicense.ForeColor      = LicenseManager.IsPro ? Color.DarkGreen : SystemColors.ControlText;
 
             // Columnas
             listView.Columns[0].Text = Lang.ColName;
@@ -345,6 +383,13 @@ namespace ExcelUnlocker
             {
                 MessageBox.Show(Lang.DlgNoFile, Lang.DlgNoFileTitle,
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (listView.Items.Count > 1 && !LicenseManager.IsPro)
+            {
+                MessageBox.Show(Lang.ProMultiFile, Lang.ProTitle,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
