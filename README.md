@@ -11,7 +11,7 @@ A lightweight Windows desktop application to remove sheet, workbook, and VBA pro
 
 ## Screenshots
 
-![Excel Unlocker](https://imgur.com/a/TsFgYq8.png)
+![Excel Unlocker](https://i.imgur.com/R91bOPv.png)
 
 ---
 
